@@ -1,4 +1,6 @@
-﻿import {
+﻿"use client"
+
+import {
   lazy,
   Suspense,
   useCallback,
@@ -384,7 +386,7 @@ export default function RobotWorld() {
               }}
               type="button"
               data-robot-ui="true"
-              aria-label={`Meet ${robot.name}, ${robot.role}. Open Fahad's AI assistant.`}
+              aria-label={`Meet ${robot.name}, ${robot.role}. Open Muhammad Fahad's assistant.`}
               aria-haspopup="dialog"
               aria-expanded={assistantOpen && assistantRobot === index}
               className="robot-hotspot"

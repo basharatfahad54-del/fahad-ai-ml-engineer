@@ -34,7 +34,8 @@ export type RobotRuntime = {
 
 export const PRIMARY_ROBOT_INDEX = 0
 
-export const PRIMARY_GREETING = "Hey, I'm Fahad! How may I help you?"
+export const PRIMARY_GREETING =
+  "Hey, I'm Muhammad Fahad — AI/ML and full-stack AI engineer. How may I help?"
 
 export const ROBOTS: RobotDefinition[] = [
   {
@@ -62,7 +63,7 @@ export const ROBOTS: RobotDefinition[] = [
     accentSoft: "#C9B4FF",
     shell: "#1B1B33",
     trim: "#E6DCFF",
-    greeting: "Welcome to Fahad's AI lab!",
+    greeting: "Welcome to Muhammad Fahad's AI lab!",
     scale: 0.52,
     speed: 0.54,
     path: [

@@ -1,36 +1,40 @@
 {
-  "name": "fahad-ai-portfolio",
+  "name": "muhammad-fahad-portfolio",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "typecheck": "tsc --noEmit",
-    "generate:seo": "node scripts/generate-seo.mjs",
-    "predev": "npm run generate:seo",
-    "prebuild": "npm run generate:seo",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
+    "image:transparent": "python scripts/remove_white_bg.py",
+    "image:og": "python scripts/generate_og.py"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource-variable/space-grotesk": "^5.3.0",
     "@react-three/fiber": "^8.18.0",
+    "highlight.js": "^11.11.1",
     "lucide-react": "^0.446.0",
+    "next": "^14.2.33",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-markdown": "^9.0.1",
+    "rehype-highlight": "^7.0.2",
+    "rehype-slug": "^6.0.0",
+    "remark-gfm": "^4.0.0",
     "three": "^0.170.0"
   },
   "devDependencies": {
+    "@types/node": "^22.10.2",
     "@types/react": "^18.3.5",
     "@types/react-dom": "^18.3.0",
     "@types/three": "^0.170.0",
-    "@vitejs/plugin-react": "^4.3.1",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.13",
-    "typescript": "^5.6.2",
-    "vite": "^5.4.8"
+    "typescript": "^5.6.2"
   }
 }

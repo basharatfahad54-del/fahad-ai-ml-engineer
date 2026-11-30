@@ -1,42 +1,82 @@
-import { ArrowRight } from "lucide-react"
-import { services } from "../data/services"
+import {
+  ArrowRight,
+  BookOpenText,
+  Bot,
+  DatabaseZap,
+  LayoutDashboard,
+  ScanEye,
+  ServerCog,
+  Sparkles,
+} from "lucide-react"
+
+import { services, type ServiceIcon } from "../data/services"
+
+const icons: Record<ServiceIcon, typeof Sparkles> = {
+  sparkles: Sparkles,
+  bot: Bot,
+  book: BookOpenText,
+  scan: ScanEye,
+  server: ServerCog,
+  layout: LayoutDashboard,
+  database: DatabaseZap,
+}
 
 export default function Services() {
   return (
-    <section id="services" className="mx-auto max-w-6xl px-6 py-20">
-      <div className="reveal mb-10">
-        <p className="text-sm uppercase tracking-[0.4em] text-cyan">Services</p>
-        <h2 className="mt-4 font-display text-3xl font-semibold sm:text-4xl">
+    <section id="services" className="section-shell py-20 sm:py-24">
+      <div className="reveal">
+        <p className="section-label">Services</p>
+        <h2 className="section-heading">
           AI Engineering and Automation Services
         </h2>
         <p className="mt-4 max-w-2xl text-muted">
           Practical AI engineering, Python development, and full-stack delivery
-          for businesses that need working software, not another prototype
+          for teams that need working software, not another prototype
           graveyard.
         </p>
       </div>
-      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {services.map((service) => (
-          <article
-            key={service.title}
-            className="reveal rounded-2xl border border-border bg-gradient-to-br from-card to-bg2 p-6"
-          >
-            <h3 className="font-display text-xl font-semibold">
-              {service.title}
-            </h3>
-            <p className="mt-2 text-muted">{service.desc}</p>
-          </article>
-        ))}
+
+      <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {services.map((service) => {
+          const Icon = icons[service.icon]
+          return (
+            <article
+              key={service.title}
+              className="glass-card reveal group flex h-full flex-col p-6 transition duration-300 hover:-translate-y-1 hover:border-primary/40"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-primary/25 bg-primary/10">
+                  <Icon
+                    className="h-5 w-5 text-cyan"
+                    aria-hidden="true"
+                  />
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted/70">
+                  {service.tag}
+                </span>
+              </div>
+              <h3 className="mt-5 font-display text-lg font-semibold">
+                {service.title}
+              </h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
+                {service.desc}
+              </p>
+            </article>
+          )
+        })}
       </div>
-      <div className="reveal mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-card/50 p-6">
-        <p className="max-w-xl text-muted">
-          Need a Python AI engineer for an agent, RAG application, automation
-          workflow, or custom AI web app?
-        </p>
-        <a
-          href="#contact"
-          className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-primary to-violet px-5 py-3 text-sm font-medium text-white transition hover:opacity-90"
-        >
+
+      <div className="reveal mt-10 flex flex-col gap-5 overflow-hidden rounded-3xl border border-cyan/25 bg-gradient-to-r from-primary/10 via-violet/10 to-cyan/10 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div>
+          <p className="font-display text-xl font-semibold">
+            Need a Python AI engineer for your next product?
+          </p>
+          <p className="mt-2 text-sm text-muted">
+            Agents, RAG applications, automation workflows, or custom AI web
+            apps — let&apos;s scope it and build it.
+          </p>
+        </div>
+        <a href="/#contact" className="primary-button shrink-0 px-6 py-3">
           Discuss your project
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>

@@ -1,5 +1,7 @@
+"use client"
+
 import { useEffect, useId, useRef, useState } from "react"
-import { ArrowRight, Bot, Mail, Sparkles, X } from "lucide-react"
+import { ArrowRight, Bot, Mail, ServerCog, Sparkles, X } from "lucide-react"
 
 type RobotAssistantPanelProps = {
   open: boolean
@@ -9,26 +11,36 @@ type RobotAssistantPanelProps = {
 const DESTINATIONS = [
   {
     label: "Explore My Projects",
-    href: "#projects",
-    response: "Opening the project showcase. There you'll find production-ready AI systems and agents.",
+    href: "/#projects",
+    response:
+      "Opening the case studies. You'll find AI agents, RAG systems, computer vision work and full-stack AI products, all synced live from GitHub.",
     icon: Sparkles,
   },
   {
     label: "View My Skills",
-    href: "#skills",
-    response: "Taking you to the technical skills section, from machine learning to full-stack AI engineering.",
+    href: "/#skills",
+    response:
+      "Here's the toolkit: Python and FastAPI on the backend, React and TypeScript on the frontend, plus ML, RAG and agent orchestration in between.",
     icon: Bot,
   },
   {
-    label: "Contact Fahad",
-    href: "#contact",
-    response: "Opening the contact section. You can reach Fahad by email, WhatsApp, LinkedIn, or GitHub.",
+    label: "Ask About Services",
+    href: "/#services",
+    response:
+      "I take projects from problem framing to deployment: AI agents with guardrails, grounded RAG apps, ML models, APIs and AI-powered web apps.",
+    icon: ServerCog,
+  },
+  {
+    label: "Contact Muhammad Fahad",
+    href: "/#contact",
+    response:
+      "Opening the contact section. You can reach Muhammad Fahad by email, WhatsApp, LinkedIn, GitHub, Upwork or Fiverr.",
     icon: Mail,
   },
 ] as const
 
 const WELCOME =
-  "Hi! I'm Fahad's AI assistant. What would you like to explore?"
+  "Hi! I'm Muhammad Fahad's assistant. Ask me about AI agents, RAG, FastAPI, full-stack AI engineering or the projects on this site."
 
 export default function RobotAssistantPanel({
   open,
@@ -93,7 +105,14 @@ export default function RobotAssistantPanel({
 
   const handleNavigate = (href: string, nextResponse: string) => {
     setResponse(nextResponse)
-    const target = document.querySelector(href)
+
+    const [path, hash] = href.split("#")
+    if (window.location.pathname !== (path || "/")) {
+      window.location.assign(href)
+      return
+    }
+
+    const target = hash ? document.getElementById(hash) : null
 
     if (target) {
       const prefersReducedMotion = window.matchMedia(
@@ -131,7 +150,7 @@ export default function RobotAssistantPanel({
                 id={titleId}
                 className="font-display text-sm font-semibold tracking-wide"
               >
-                Fahad AI Assistant
+                Muhammad Fahad&apos;s Assistant
               </h2>
               <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.22em] text-muted">
                 Local demo · predefined responses

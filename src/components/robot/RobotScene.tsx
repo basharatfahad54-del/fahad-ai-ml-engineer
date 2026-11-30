@@ -1,3 +1,5 @@
+"use client"
+
 import { useEffect, useMemo, useRef, type MutableRefObject } from "react"
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import * as THREE from "three"

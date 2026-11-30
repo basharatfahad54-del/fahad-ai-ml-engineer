@@ -1,105 +1,137 @@
-import { ArrowRight, BadgeCheck, Mail } from "lucide-react"
+import Image from "next/image"
+import {
+  ArrowRight,
+  BadgeCheck,
+  Github,
+  Linkedin,
+  Mail,
+  Sparkles,
+} from "lucide-react"
+
 import { config } from "../data/config"
+
+const socials = [
+  {
+    label: "GitHub",
+    href: config.github,
+    icon: Github,
+  },
+  {
+    label: "LinkedIn",
+    href: config.linkedin,
+    icon: Linkedin,
+  },
+  {
+    label: "Email",
+    href: `mailto:${config.email}`,
+    icon: Mail,
+  },
+]
 
 export default function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden pt-28 pb-16 sm:pb-20">
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
-        <div className="absolute top-20 right-10 h-72 w-72 rounded-full bg-violet/10 blur-3xl" />
+    <section id="home" className="relative overflow-hidden pb-20 pt-16 sm:pb-24 sm:pt-20">
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -top-40 left-1/2 h-[560px] w-[560px] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
+        <div className="absolute right-[-8%] top-24 h-80 w-80 rounded-full bg-violet/10 blur-3xl" />
+        <div className="absolute bottom-0 left-[8%] h-64 w-64 rounded-full bg-cyan/5 blur-3xl" />
       </div>
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-        <div>
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1 text-xs uppercase tracking-[0.3em] text-muted">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan" />
+
+      <div className="section-shell grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div className="reveal">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-cyan/25 bg-cyan/5 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.24em] text-cyan sm:text-xs sm:tracking-[0.3em]">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan" />
+            </span>
             Available for AI Engineering Opportunities
           </div>
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.22em] text-cyan">
+
+          <p className="mt-8 font-display text-xs font-semibold uppercase tracking-[0.32em] text-muted sm:text-sm sm:tracking-[0.4em]">
             Engr. Muhammad Fahad
           </p>
-          <h1 className="mt-3 font-display text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
-            AI/ML Engineer building{" "}
+          <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.6rem]">
+            I build{" "}
             <span className="bg-gradient-to-r from-primary via-violet to-cyan bg-clip-text text-transparent">
               intelligent systems
             </span>{" "}
-            for real-world problems
+            that ship — from AI agents and RAG to production APIs and full-stack
+            products.
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted">
-            I&apos;m a Microsoft &amp; Huawei certified AI/ML engineer. I build
-            Python AI agents, RAG applications, FastAPI backends, and
-            full-stack AI products that solve real business problems.
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+            Microsoft &amp; Huawei certified AI/ML engineer. I turn business
+            problems into working software: Python agents with real guardrails,
+            grounded LLM applications, FastAPI backends, and clean React
+            interfaces — built end to end and ready to deploy.
           </p>
+
           <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-primary to-violet px-6 py-3 text-sm font-medium text-white shadow-[0_0_80px_-40px_rgba(91,140,255,1)] transition hover:opacity-90"
-            >
-              Explore AI Projects <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <a href="/#projects" className="primary-button px-6 py-3">
+              Explore My Projects
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3 text-sm font-medium text-accent transition hover:bg-card"
-            >
+            <a href="/#contact" className="secondary-button px-6 py-3">
               Hire an AI Engineer
             </a>
           </div>
-          <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-muted">
-            <a
-              href={config.github}
-              target="_blank"
-              rel="me noopener noreferrer"
-              className="inline-flex items-center gap-2 transition hover:text-accent"
-            >
-              GitHub
-            </a>
-            <a
-              href={config.linkedin}
-              target="_blank"
-              rel="me noopener noreferrer"
-              className="inline-flex items-center gap-2 transition hover:text-accent"
-            >
-              LinkedIn
-            </a>
-            <a
-              href={"mailto:" + config.email}
-              className="inline-flex items-center gap-2 transition hover:text-accent"
-            >
-              <Mail className="h-4 w-4" aria-hidden="true" /> Email
-            </a>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted/70">
+              Find me on
+            </span>
+            {socials.map((social) => {
+              const Icon = social.icon
+              return (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={social.href.startsWith("mailto:") ? undefined : "_blank"}
+                  rel={social.href.startsWith("mailto:") ? undefined : "me noopener noreferrer"}
+                  aria-label={social.label}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card/40 text-muted transition hover:border-cyan/50 hover:text-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan"
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </a>
+              )
+            })}
           </div>
         </div>
-        <div className="relative mx-auto w-full max-w-[320px] justify-self-center lg:justify-self-end">
-          <div className="absolute -inset-5 -z-10 rounded-[34px] bg-gradient-to-br from-primary/20 via-violet/10 to-cyan/10 blur-3xl" />
-          <div className="relative overflow-hidden rounded-[26px] border border-border shadow-[0_40px_100px_-70px_rgba(91,140,255,0.9)]">
-            <picture>
-              <source srcSet="/fahad-portrait.avif" type="image/avif" />
-              <source srcSet="/fahad-portrait.webp" type="image/webp" />
-              <img
-                src="/fahad-portrait.jpg"
-                alt="Portrait of Engr. Muhammad Fahad, AI/ML engineer and AI agent developer"
-                width={320}
-                height={400}
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                className="aspect-[4/5] h-auto w-full object-cover object-top"
-              />
-            </picture>
-            <div className="absolute inset-x-3 bottom-3 flex flex-wrap gap-1.5">
-              {["AI ENGINEERING", "GENERATIVE AI", "AI AGENTS"].map((label) => (
+
+        <div className="relative mx-auto w-full max-w-[360px] justify-self-center lg:justify-self-end">
+          <div className="absolute -inset-8 -z-10 rounded-full bg-[radial-gradient(circle,rgba(85,214,255,0.2),transparent_68%)] blur-2xl" />
+          <div className="absolute -inset-3 -z-10 rounded-[2.5rem] border border-cyan/10 bg-gradient-to-br from-primary/10 via-transparent to-violet/10" />
+
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-b from-[#152036] via-[#0d1421] to-[#080b12] shadow-[0_45px_120px_-60px_rgba(91,140,255,0.95)]">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(85,214,255,0.13),transparent_60%)]" />
+            <div className="absolute left-1/2 top-[12%] h-[74%] w-[74%] -translate-x-1/2 rounded-full border border-cyan/15 shadow-[0_0_90px_-20px_rgba(85,214,255,0.45)]" />
+            <Image
+              src="/profile-transparent.png"
+              alt="Portrait of Engr. Muhammad Fahad, AI/ML and full-stack AI engineer"
+              fill
+              priority
+              sizes="(max-width: 1024px) 80vw, 360px"
+              className="relative z-10 object-contain object-bottom p-2 drop-shadow-[0_24px_36px_rgba(0,0,0,0.55)]"
+            />
+            <div className="absolute inset-x-4 bottom-4 z-20 flex flex-wrap justify-center gap-1.5">
+              {["AI AGENTS", "RAG", "FULL-STACK AI"].map((label) => (
                 <span
                   key={label}
-                  className="rounded-full border border-white/10 bg-bg/75 px-2.5 py-1 text-[9px] uppercase tracking-[0.2em] text-accent backdrop-blur"
+                  className="rounded-full border border-white/10 bg-bg/70 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-accent backdrop-blur-md"
                 >
                   {label}
                 </span>
               ))}
             </div>
           </div>
-          <div className="mt-3 flex items-center justify-center gap-2 rounded-xl border border-border bg-card/60 px-3 py-2 text-xs text-muted">
+
+          <div className="mt-4 flex items-center justify-center gap-2 rounded-xl border border-border bg-card/60 px-3 py-2.5 text-xs text-muted backdrop-blur">
             <BadgeCheck className="h-4 w-4 text-cyan" aria-hidden="true" />
-            Microsoft &amp; Huawei certified
+            Microsoft Azure AI Fundamentals · Huawei HCIA-AI
           </div>
+          <p className="mt-3 flex items-center justify-center gap-2 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-muted/70">
+            <Sparkles className="h-3 w-3 text-violet" aria-hidden="true" />
+            Engineering reliable AI, not demos
+          </p>
         </div>
       </div>
     </section>
