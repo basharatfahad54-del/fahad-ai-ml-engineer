@@ -40,7 +40,7 @@ const focusAreas = [
   {
     icon: BrainCircuit,
     title: "Full-Stack AI",
-    detail: "React interfaces connected to reliable Python AI services.",
+    detail: "React.js interfaces connected to reliable Python and Node.js AI services.",
   },
 ]
 
@@ -79,9 +79,10 @@ export default function About() {
               <p>
                 I translate business problems into technical solutions by
                 designing AI architectures, integrating LLMs and APIs, building
-                RAG systems and agents, developing robust FastAPI backends, and
-                shipping full-stack AI applications. My work centers on clarity,
-                explainability, and dependable delivery.
+                RAG systems and agents, developing robust FastAPI and Node.js
+                backends, and shipping full-stack AI applications with React.js
+                interfaces. My work centers on clarity, explainability, and
+                dependable delivery.
               </p>
             </div>
             <div className="mt-6 flex flex-wrap gap-3">

@@ -2,8 +2,77 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+:root,
+html.dark {
   color-scheme: dark;
+
+  --color-bg: 8 11 18;
+  --color-bg2: 14 20 32;
+  --color-card: 19 27 42;
+  --border-rgb: 30 43 70;
+  --color-primary: 91 140 255;
+  --color-violet: 147 102 255;
+  --color-cyan: 85 214 255;
+  --color-accent: 244 247 255;
+  --color-muted: 155 168 191;
+
+  --hero-from: #152036;
+  --hero-via: #0d1421;
+  --hero-to: #080b12;
+  --hero-glow: radial-gradient(
+    circle at 50% 38%,
+    rgba(85, 214, 255, 0.13),
+    transparent 60%
+  );
+  --lab-glow: radial-gradient(
+    ellipse at 50% 82%,
+    rgba(29, 58, 104, 0.34),
+    transparent 62%
+  );
+  --lab-floor: #050912;
+  --lab-floor-mid: rgba(7, 16, 29, 0.7);
+  --lab-vignette: radial-gradient(
+    ellipse at center,
+    transparent 38%,
+    rgba(8, 11, 18, 0.42) 76%,
+    rgba(8, 11, 18, 0.86) 100%
+  );
+}
+
+html.light {
+  color-scheme: light;
+
+  --color-bg: 247 249 252;
+  --color-bg2: 237 242 249;
+  --color-card: 255 255 255;
+  --border-rgb: 203 213 225;
+  --color-primary: 79 70 229;
+  --color-violet: 124 58 237;
+  --color-cyan: 8 145 178;
+  --color-accent: 15 23 42;
+  --color-muted: 71 85 105;
+
+  --hero-from: #eef2ff;
+  --hero-via: #f8fafc;
+  --hero-to: #ffffff;
+  --hero-glow: radial-gradient(
+    circle at 50% 38%,
+    rgba(79, 70, 229, 0.12),
+    transparent 62%
+  );
+  --lab-glow: radial-gradient(
+    ellipse at 50% 82%,
+    rgba(79, 70, 229, 0.12),
+    transparent 62%
+  );
+  --lab-floor: #f8fafc;
+  --lab-floor-mid: rgba(237, 242, 249, 0.7);
+  --lab-vignette: radial-gradient(
+    ellipse at center,
+    transparent 38%,
+    rgba(248, 250, 252, 0.45) 76%,
+    rgba(248, 250, 252, 0.9) 100%
+  );
 }
 
 html {
@@ -12,12 +81,14 @@ html {
 
 body {
   min-width: 320px;
-  background-color: #080b12;
+  background-color: rgb(var(--color-bg));
+  color: rgb(var(--color-accent));
+  transition: background-color 250ms ease, color 250ms ease;
 }
 
 ::selection {
-  background: rgba(85, 214, 255, 0.28);
-  color: #f4f7ff;
+  background: rgb(var(--color-cyan) / 0.28);
+  color: rgb(var(--color-accent));
 }
 
 @layer components {
@@ -57,8 +128,8 @@ body {
   z-index: 100;
   transform: translateY(-180%);
   border-radius: 0.5rem;
-  background: #0b0f1a;
-  color: #f4f7fb;
+  background: rgb(var(--color-bg));
+  color: rgb(var(--color-accent));
   padding: 0.75rem 1rem;
   font-size: 0.875rem;
   text-decoration: none;
@@ -92,6 +163,64 @@ body {
   to {
     transform: translateY(0);
   }
+}
+
+/* Hero headline: staggered word reveal + ambient gradient shimmer */
+.hero-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  animation: hero-word-in 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(120ms + var(--word-index, 0) * 55ms);
+  will-change: transform, opacity;
+}
+
+@keyframes hero-word-in {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-highlight {
+  background-image: linear-gradient(
+    100deg,
+    rgb(var(--color-primary)) 0%,
+    rgb(var(--color-violet)) 32%,
+    rgb(var(--color-cyan)) 58%,
+    rgb(var(--color-primary)) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hero-shimmer 7s ease-in-out 1.1s infinite;
+  transition: filter 250ms ease;
+}
+
+@keyframes hero-shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.hero-headline:hover .hero-highlight {
+  filter: brightness(1.14);
+}
+
+/* Theme toggle: CSS-driven icons avoid server/client markup mismatches. */
+.theme-toggle .icon-sun,
+.theme-toggle .icon-moon {
+  display: none;
+}
+
+html.dark .theme-toggle .icon-sun,
+html.light .theme-toggle .icon-moon {
+  display: block;
 }
 
 /* README / case-study documentation styling */
@@ -313,6 +442,56 @@ body {
   }
 }
 
+/* Light-theme refinements for the few surfaces with authored dark values. */
+html.light .markdown-body {
+  color: #475569;
+}
+
+html.light .markdown-body h1,
+html.light .markdown-body h2,
+html.light .markdown-body h3,
+html.light .markdown-body h4,
+html.light .markdown-body strong,
+html.light .markdown-body th {
+  color: #0f172a;
+}
+
+html.light .markdown-body a {
+  color: #0e7490;
+}
+
+html.light .markdown-body a:hover {
+  color: #155e75;
+}
+
+html.light .markdown-body blockquote {
+  color: #475569;
+  background: rgba(79, 70, 229, 0.06);
+}
+
+html.light .markdown-body :not(pre) > code {
+  border-color: rgba(79, 70, 229, 0.22);
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+html.light .markdown-body th {
+  background: rgba(79, 70, 229, 0.07);
+}
+
+html.light .robot-world-layer {
+  opacity: 0.22;
+}
+
+html.light .robot-world-vignette,
+html.light .robot-lab-floor-gradient {
+  display: none;
+}
+
+html.light .robot-lab-floor {
+  opacity: 0.4;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -321,5 +500,13 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .hero-word,
+  .hero-highlight {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    filter: none !important;
   }
 }

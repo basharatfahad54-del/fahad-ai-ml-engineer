@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: "class",
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/**/*.{js,ts,jsx,tsx,mdx}",
@@ -7,15 +8,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: "#080B12",
-        bg2: "#0E1420",
-        card: "#131B2A",
-        border: "rgba(91, 140, 255, 0.25)",
-        primary: "#5B8CFF",
-        violet: "#9366FF",
-        cyan: "#55D6FF",
-        accent: "#F4F7FF",
-        muted: "#9BA8BF",
+        bg: "rgb(var(--color-bg) / <alpha-value>)",
+        bg2: "rgb(var(--color-bg2) / <alpha-value>)",
+        card: "rgb(var(--color-card) / <alpha-value>)",
+        border: "rgb(var(--border-rgb) / <alpha-value>)",
+        primary: "rgb(var(--color-primary) / <alpha-value>)",
+        violet: "rgb(var(--color-violet) / <alpha-value>)",
+        cyan: "rgb(var(--color-cyan) / <alpha-value>)",
+        accent: "rgb(var(--color-accent) / <alpha-value>)",
+        muted: "rgb(var(--color-muted) / <alpha-value>)",
       },
       fontFamily: {
         sans: ["Inter Variable", "Inter", "system-ui", "sans-serif"],
@@ -28,7 +29,7 @@ export default {
         mono: ["JetBrains Mono Variable", "JetBrains Mono", "monospace"],
       },
       boxShadow: {
-        glow: "0 0 80px -36px rgba(91, 140, 255, 0.85)",
+        glow: "0 0 80px -36px rgb(var(--color-primary) / 0.85)",
       },
     },
   },

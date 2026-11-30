@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react"
 import { ArrowUpRight, Menu, X } from "lucide-react"
 
+import ThemeToggle from "./ThemeToggle"
+
 const links = [
   { href: "/#home", label: "Home" },
   { href: "/#about", label: "About" },
@@ -68,13 +70,16 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <a
-          href="/#contact"
-          className="hidden items-center gap-2 rounded-xl border border-cyan/40 bg-cyan/10 px-4 py-2 text-sm font-medium text-cyan transition hover:bg-cyan/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan lg:inline-flex"
-        >
-          Get in Touch
-          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-        </a>
+        <div className="hidden items-center gap-2 lg:flex">
+          <ThemeToggle />
+          <a
+            href="/#contact"
+            className="inline-flex items-center gap-2 rounded-xl border border-cyan/40 bg-cyan/10 px-4 py-2 text-sm font-medium text-cyan transition hover:bg-cyan/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan"
+          >
+            Get in Touch
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
 
         <button
           type="button"
@@ -109,14 +114,17 @@ export default function Navbar() {
                 {link.label}
               </a>
             ))}
-            <a
-              href="/#contact"
-              onClick={() => setOpen(false)}
-              className="mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-violet px-3 py-2.5 text-sm font-medium text-white"
-            >
-              Get in Touch
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            <div className="mt-1 flex items-center gap-2">
+              <ThemeToggle />
+              <a
+                href="/#contact"
+                onClick={() => setOpen(false)}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-violet px-3 py-2.5 text-sm font-medium text-white"
+              >
+                Get in Touch
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </nav>
       )}

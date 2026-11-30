@@ -30,9 +30,9 @@ export default function Services() {
           AI Engineering and Automation Services
         </h2>
         <p className="mt-4 max-w-2xl text-muted">
-          Practical AI engineering, Python development, and full-stack delivery
-          for teams that need working software, not another prototype
-          graveyard.
+          Practical AI engineering, Python and Node.js APIs, and React.js
+          full-stack delivery for teams that need working software, not another
+          prototype graveyard.
         </p>
       </div>
 

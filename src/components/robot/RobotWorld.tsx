@@ -22,8 +22,8 @@ function LabAmbient({ withRobots }: { withRobots?: boolean }) {
       className="pointer-events-none absolute inset-0 overflow-hidden"
       aria-hidden="true"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_82%,rgba(29,58,104,0.34),transparent_62%)]" />
-      <div className="absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-[#050912] via-[#07101d]/70 to-transparent" />
+      <div className="absolute inset-0 bg-[var(--lab-glow)]" />
+      <div className="robot-lab-floor absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-[var(--lab-floor)] via-[var(--lab-floor-mid)] to-transparent" />
       <div className="absolute inset-x-0 bottom-[31%] h-px bg-gradient-to-r from-transparent via-cyan/20 to-transparent" />
       <div className="absolute inset-x-0 bottom-[19%] h-px bg-gradient-to-r from-transparent via-violet/15 to-transparent" />
       <div className="absolute left-[9%] top-[27%] h-24 w-px bg-gradient-to-b from-cyan/25 to-transparent" />
@@ -355,7 +355,7 @@ export default function RobotWorld() {
 
   return (
     <>
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      <div className="robot-world-layer pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <LabAmbient withRobots={!showScene} />
 
         {showScene && (
@@ -372,8 +372,8 @@ export default function RobotWorld() {
           </Suspense>
         )}
 
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_38%,rgba(8,11,18,0.42)_76%,rgba(8,11,18,0.86)_100%)]" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-bg/80 to-transparent" />
+        <div className="robot-world-vignette pointer-events-none absolute inset-0 bg-[var(--lab-vignette)]" />
+        <div className="robot-lab-floor-gradient pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-bg/80 to-transparent" />
       </div>
 
       {showScene && (

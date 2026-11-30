@@ -21,7 +21,7 @@ const siteUrl = (
 const title =
   "Muhammad Fahad | AI/ML Engineer & Full-Stack AI Developer"
 const description =
-  "Microsoft & Huawei certified AI engineer building Python AI agents, RAG applications, FastAPI backends, and full-stack AI products."
+  "Microsoft & Huawei certified AI engineer building Python AI agents, RAG applications, FastAPI and Node.js APIs, React.js interfaces, and full-stack AI products."
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -60,6 +60,9 @@ export const metadata: Metadata = {
     "Python AI Agents",
     "RAG",
     "FastAPI",
+    "Node.js",
+    "React.js",
+    "TypeScript",
     "Full-Stack AI",
     "Generative AI",
   ],
@@ -124,8 +127,13 @@ export default function RootLayout({
     process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN || process.env.PLAUSIBLE_DOMAIN
 
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
       <body className="bg-bg text-accent antialiased">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var stored=localStorage.getItem('theme');var light=stored==='light';var root=document.documentElement;root.classList.toggle('dark',!light);root.classList.toggle('light',light);}catch(e){}})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

@@ -1,3 +1,4 @@
+import { Fragment, type CSSProperties } from "react"
 import Image from "next/image"
 import {
   ArrowRight,
@@ -9,6 +10,32 @@ import {
 } from "lucide-react"
 
 import { config } from "../data/config"
+
+const headline =
+  "I build intelligent systems that ship — from AI agents and RAG to production APIs and full-stack products."
+
+const headlineWords = [
+  "I",
+  "build",
+  "intelligent",
+  "systems",
+  "that",
+  "ship",
+  "—",
+  "from",
+  "AI",
+  "agents",
+  "and",
+  "RAG",
+  "to",
+  "production",
+  "APIs",
+  "and",
+  "full-stack",
+  "products.",
+]
+
+const highlightedWords = new Set(["intelligent", "systems"])
 
 const socials = [
   {
@@ -50,19 +77,30 @@ export default function Hero() {
           <p className="mt-8 font-display text-xs font-semibold uppercase tracking-[0.32em] text-muted sm:text-sm sm:tracking-[0.4em]">
             Engr. Muhammad Fahad
           </p>
-          <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.6rem]">
-            I build{" "}
-            <span className="bg-gradient-to-r from-primary via-violet to-cyan bg-clip-text text-transparent">
-              intelligent systems
-            </span>{" "}
-            that ship — from AI agents and RAG to production APIs and full-stack
-            products.
+          <h1
+            aria-label={headline}
+            className="hero-headline mt-4 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.6rem]"
+          >
+            {headlineWords.map((word, index) => (
+              <Fragment key={`${word}-${index}`}>
+                {index > 0 ? " " : null}
+                <span
+                  aria-hidden="true"
+                  className={`hero-word${
+                    highlightedWords.has(word) ? " hero-highlight" : ""
+                  }`}
+                  style={{ "--word-index": index } as CSSProperties}
+                >
+                  {word}
+                </span>
+              </Fragment>
+            ))}
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
             Microsoft &amp; Huawei certified AI/ML engineer. I turn business
             problems into working software: Python agents with real guardrails,
-            grounded LLM applications, FastAPI backends, and clean React
-            interfaces — built end to end and ready to deploy.
+            grounded LLM applications, FastAPI and Node.js APIs, and clean
+            React.js interfaces — built end to end and ready to deploy.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -101,8 +139,8 @@ export default function Hero() {
           <div className="absolute -inset-8 -z-10 rounded-full bg-[radial-gradient(circle,rgba(85,214,255,0.2),transparent_68%)] blur-2xl" />
           <div className="absolute -inset-3 -z-10 rounded-[2.5rem] border border-cyan/10 bg-gradient-to-br from-primary/10 via-transparent to-violet/10" />
 
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-b from-[#152036] via-[#0d1421] to-[#080b12] shadow-[0_45px_120px_-60px_rgba(91,140,255,0.95)]">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(85,214,255,0.13),transparent_60%)]" />
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-border bg-gradient-to-b from-[var(--hero-from)] via-[var(--hero-via)] to-[var(--hero-to)] shadow-[0_45px_120px_-60px_rgba(91,140,255,0.95)]">
+            <div className="absolute inset-0 bg-[var(--hero-glow)]" />
             <div className="absolute left-1/2 top-[12%] h-[74%] w-[74%] -translate-x-1/2 rounded-full border border-cyan/15 shadow-[0_0_90px_-20px_rgba(85,214,255,0.45)]" />
             <Image
               src="/profile-transparent.png"
@@ -116,7 +154,7 @@ export default function Hero() {
               {["AI AGENTS", "RAG", "FULL-STACK AI"].map((label) => (
                 <span
                   key={label}
-                  className="rounded-full border border-white/10 bg-bg/70 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-accent backdrop-blur-md"
+                  className="rounded-full border border-border bg-bg/70 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-accent backdrop-blur-md"
                 >
                   {label}
                 </span>

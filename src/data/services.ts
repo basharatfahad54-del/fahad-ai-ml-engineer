@@ -40,14 +40,14 @@ export const services: Service[] = [
     tag: "ML / CV",
   },
   {
-    title: "Python Backend & API Development",
-    desc: "FastAPI services, REST APIs, database-backed backends, authentication, and integrations built for maintainable production use.",
+    title: "Python & Node.js Backend APIs",
+    desc: "FastAPI and Node.js services, REST APIs, database-backed backends, authentication, and integrations built for maintainable production use.",
     icon: "server",
     tag: "Backend",
   },
   {
     title: "AI-Powered Web Applications",
-    desc: "Full-stack products combining React and TypeScript interfaces with Python AI services, clear user flows, and reliable APIs.",
+    desc: "Full-stack products combining React.js and TypeScript interfaces with Python and Node.js AI services, clear user flows, and reliable APIs.",
     icon: "layout",
     tag: "Full-stack",
   },
