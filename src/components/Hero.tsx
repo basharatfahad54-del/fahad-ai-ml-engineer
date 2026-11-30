@@ -10,15 +10,12 @@ import {
 } from "lucide-react"
 
 import { config } from "../data/config"
+import TypedPhrase from "./TypedPhrase"
 
 const headline =
   "I build intelligent systems that ship — from AI agents and RAG to production APIs and full-stack products."
 
-const headlineWords = [
-  "I",
-  "build",
-  "intelligent",
-  "systems",
+const headlineTail = [
   "that",
   "ship",
   "—",
@@ -35,7 +32,8 @@ const headlineWords = [
   "products.",
 ]
 
-const highlightedWords = new Set(["intelligent", "systems"])
+const wordStyle = (index: number) =>
+  ({ "--word-index": index }) as CSSProperties
 
 const socials = [
   {
@@ -81,15 +79,20 @@ export default function Hero() {
             aria-label={headline}
             className="hero-headline mt-4 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.6rem]"
           >
-            {headlineWords.map((word, index) => (
+            <span aria-hidden="true" className="hero-word" style={wordStyle(0)}>
+              I
+            </span>{" "}
+            <span aria-hidden="true" className="hero-word" style={wordStyle(1)}>
+              build
+            </span>{" "}
+            <TypedPhrase />{" "}
+            {headlineTail.map((word, index) => (
               <Fragment key={`${word}-${index}`}>
                 {index > 0 ? " " : null}
                 <span
                   aria-hidden="true"
-                  className={`hero-word${
-                    highlightedWords.has(word) ? " hero-highlight" : ""
-                  }`}
-                  style={{ "--word-index": index } as CSSProperties}
+                  className="hero-word"
+                  style={wordStyle(index + 2)}
                 >
                   {word}
                 </span>
